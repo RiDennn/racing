@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Apex City racing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="view" aria-label="3D race view"></canvas>
+
+<div id="load"><h1>Apex City</h1><p id="loadmsg">Loading the 3D engine</p><div id="bar"><i></i></div></div>
+
+<main id="menu" hidden>
+ <div id="head"><h1>Apex City</h1><p>Street racing against five AI drivers</p></div>
+ <section id="carpick" aria-label="Choose your car">
+  <div id="carname"><canvas id="badge" width="128" height="128"></canvas><div><b id="cn"></b><span id="cd"></span></div></div>
+  <div id="stats"></div><div class="row cars" id="cars"></div>
+ </section>
+ <section id="panel">
+  <button class="go" id="go">Start race</button>
+  <div><h2>City</h2><div id="cities"></div></div>
+  <div><h2>Conditions</h2><div class="row seg" id="cond"></div></div>
+  <div><h2>Laps</h2><div class="row seg" id="laps"></div></div>
+  <div><h2>AI drivers</h2><div class="row seg" id="level"></div></div>
+  <div><h2>Graphics</h2><div class="row seg" id="gfx"></div></div>
+  <p id="keys">Arrow keys or WASD to drive. Space is the handbrake for drifting, Shift is nitro, C changes camera, B looks back, R resets the car, P pauses, M mutes. A gamepad works too.</p>
+ </section>
+</main>
+
+<section id="hud" hidden>
+ <div id="pos"><b id="pn">6</b><p><span id="lap"></span><br><span id="gap"></span></p></div>
+ <div id="order"></div>
+ <div id="score"><b id="sc">0</b>points<div id="drift"></div></div>
+ <div id="times"><b id="tl">0:00.000</b><span id="tb"></span><br><span id="tr"></span></div>
+ <div><canvas id="map" width="340" height="340" style="position:fixed"></canvas></div>
+ <div><canvas id="speed" width="480" height="400" style="position:fixed"></canvas></div>
+ <div id="msg" role="status"></div>
+ <button id="pausebtn">Pause</button>
+ <div id="touch" hidden style="inset:0">
+  <button data-k="left" aria-label="Steer left" style="left:18px;bottom:26px"><svg viewBox="0 0 24 24"><path d="M16 3v18L5 12z"/></svg></button>
+  <button data-k="right" aria-label="Steer right" style="left:108px;bottom:26px"><svg viewBox="0 0 24 24"><path d="M8 3v18l11-9z"/></svg></button>
+  <button data-k="up" aria-label="Accelerate" style="right:18px;bottom:26px;height:104px;border-radius:24px">Gas</button>
+  <button data-k="down" aria-label="Brake" style="right:106px;bottom:26px">Brake</button>
+  <button data-k="nitro" style="right:18px;bottom:144px">Nitro</button>
+  <button data-k="hand" style="right:106px;bottom:114px">Drift</button>
+ </div>
+</section>
+
+<section class="dlg" id="pause" hidden><div><h2>Paused</h2>
+ <label for="vol">Sound volume<input id="vol" type="range" min="0" max="1" step=".05" value=".8"></label>
+ <div class="row"><button class="go" id="resume">Resume</button><button id="restart">Restart</button><button id="quit">Quit to garage</button></div></div></section>
+<section class="dlg" id="result" hidden><div><h2 id="rh"></h2><p id="total"></p><table id="rl"></table><table id="ro"></table>
+ <div class="row"><button class="go" id="again">Race again</button><button id="garage">Back to garage</button></div></div></section>
+<script src="game.js"></script>
+</body></html>
